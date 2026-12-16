@@ -33,7 +33,8 @@ app.get('/fornecedores/:fornecedorId/produtos', associacaoController.produtosDoF
 app.post('/associacoes', associacaoController.associar);
 app.delete('/associacoes/:produtoId/:fornecedorId', associacaoController.desassociar);
 
-const PORT = 3000;
+// na nuvem a porta vem da variável de ambiente PORT
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}/`);
 });
